@@ -1,0 +1,13 @@
+/* *{
+  border: 1px solid green
+} */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+body {
+  background-color: #F4F5F7;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  width: min(100% - 32px, 532px);
+  margin: 32px auto;
+  display: flex;
+  text-align: center;
+}

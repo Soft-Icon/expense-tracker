@@ -1,0 +1,41 @@
+.summary-card{
+    background-color: #0F766E;
+    display: flex;
+    flex-direction: column;
+    border: none;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    
+}
+
+.total-spent{
+    font-size: 14px;
+    text-align: left;
+    padding-left: 20px;
+    padding-top: 10px;
+    color: rgb(199, 253, 233);
+    margin-bottom: 0px;
+}
+
+.total-value{
+    font-size: 40px;
+    text-align: left;
+    padding-left: 20px;
+    color: white;
+    margin: 0;
+}
+
+.expense-count{
+    font-size: 14px;
+    color: rgb(199, 253, 233);
+    margin: 0;
+    text-align: right;
+    padding-right: 20px;
+    padding-bottom: 20px;
+}
+.summary-content{
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 20px;
+}

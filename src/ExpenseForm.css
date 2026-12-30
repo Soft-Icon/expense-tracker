@@ -1,0 +1,76 @@
+.form-card{
+    background-color: white;
+    /* border: 1px solid var(--border); */
+    padding: 18px 20px;
+    min-height: 200px;
+    margin-top: 16px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+   
+}
+.form{
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.add-new-expense{
+    font-size: 20px;
+    font-weight: bold;
+    text-align: left;
+    width: 100%;
+    margin-bottom: 20px;
+}
+.label-items {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    text-align: left;
+
+}
+
+
+
+.select-category{
+    padding: 8px 10px;
+    margin-right: 10px;
+    border-radius: 10px !important;
+    margin-top: 5px;
+    border: 1.4px solid #d9d9d9;
+    
+}
+
+input{
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-right: 10px;
+    margin-top: 5px;
+    border: 1.4px solid #d9d9d9;
+}
+
+.button-container{
+    /* display: flex;
+    justify-content: right; */
+    align-self: flex-end;
+}
+
+
+.submit-btn{
+    background-color: #0F766E;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    margin-right: 10px;
+    /* margin-bottom: 1px;  */
+
+}
+
+.amount-text-label,
+.category-text-label,
+.title-label {
+    font-size: 14px;
+}

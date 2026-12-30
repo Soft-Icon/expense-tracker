@@ -1,0 +1,139 @@
+# React Fundamentals Mini Project: My Expenses
+
+Dec 3, 2026 · @Esho Temiloluwa
+
+## Why this project
+
+You'll build one small app, an expense tracker, in seven stages, and each stage teaches one core React idea. By the end you should be comfortable with components, props, state, lifting state up, `useEffect` and Context. Those are the foundations you need before tools like Redux.
+
+The app is small on purpose. The goal is not a beautiful app but understanding **where data lives, who can change it, and how it moves between components**. Finish each stage and explain it back to your supervisor before starting the next.
+
+## What the app does
+
+The user adds an expense (title, amount, category), sees it in a list, can delete it, can filter the list by category and sees the total spent. Expenses are saved so they survive a page refresh.
+
+Build towards this layout. It doesn't need to look exactly like this, but every box should exist:
+
+```
+┌─────────────────────────────────────┐
+│  My Expenses                   ₦ ▾  │  ← Header
+├─────────────────────────────────────┤
+│  Total spent: ₦45,500               │  ← Summary
+├─────────────────────────────────────┤
+│  [Title____] [Amount__] [Category▾] │  ← ExpenseForm
+│                           [ Add ]   │
+├─────────────────────────────────────┤
+│  [All] [Food] [Transport] [Bills]   │  ← FilterBar
+├─────────────────────────────────────┤
+│  Lunch        Food      ₦3,500  🗑  │  ← ExpenseItem
+│  Uber         Transport ₦6,000  🗑  │  ← ExpenseItem
+│  NEPA bill    Bills    ₦36,000  🗑  │  ← ExpenseItem
+└─────────────────────────────────────┘
+```
+
+**Styling:** use plain CSS (one `App.css` file, or CSS Modules). Don't use component libraries like Material UI, Chakra or shadcn, because they hide the component-building practice this project is for. Keep styling for the end: stages 1–6 can look plain as long as they work.
+
+## Component tree
+
+Before writing any code, sketch this tree on paper. Breaking a screen into boxes like this is a core React skill.
+
+&#91;embedded content: component tree · 7 components\]
+
+`App` owns the data (state). It passes data **down** to children as props, and children send changes back **up** by calling functions that `App` gave them.
+
+## Ground rules
+
+- **Write every line yourself.** Don't copy-paste from tutorials or AI. Looking things up in the [React docs](https://react.dev/learn) is encouraged.
+- **One stage at a time.** Don't move on until the current stage works and you can explain it.
+- **Explain it back.** After each stage, walk your supervisor through the code: where does the data live, who can change it, and why?
+- **Commit after every stage** with Git, using a clear message like `Stage 3: add state and form`.
+- **Plain React only.** No Redux, Zustand, React Router or UI kits. Vite is fine for setup: `npm create vite@latest`, then pick React.
+
+## The seven stages
+
+Tick each item as you finish it. Each stage ends with what it teaches.
+
+### Stage 1: Components and nesting
+
+- [ done ] Create every component from the tree above, each in its own `.jsx` file
+- [ done ] Fill them with hardcoded content (one fake expense, a fake total)
+- [ done ] Import them all into `App` so the full layout shows on screen
+
+**Teaches:** what a component is, nesting, import/export, returning one parent element (or a Fragment `<> </>`).
+
+### Stage 2: Props
+
+- [done ] Put a hardcoded array of 3–4 expense objects in `App`, each with an `id`
+- [ done] Pass the array to `ExpenseList` as a prop
+- [ done ] In `ExpenseList`, use `.map()` to render one `ExpenseItem` per expense, with a `key`
+- [ done ] `ExpenseItem` receives only `title`, `amount` and `category` and displays them
+
+**Teaches:** data flows **down** through props, props are read-only, rendering lists, why `key` matters.
+
+### Stage 3: State and forms
+
+- [ done ] Turn the array in `App` into state with `useState`
+- [ done ] Build `ExpenseForm` with **controlled inputs**: each input's value comes from state and updates with `onChange`
+- [ done ] Clear the form after submitting, and use `e.preventDefault()` so the page doesn't reload
+
+**Teaches:** `useState`, re-rendering, why you must call the setter, how forms work in React.
+
+### Stage 4: Lifting state up (the most important stage)
+
+The form holds the new expense, but the list lives in `App`. How do they talk?
+
+- [ ] In `App`, write an `addExpense` function that updates the expenses state
+- [ ] Pass it to `ExpenseForm` as a prop (`onAddExpense`) and call it on submit
+- [ ] Do the same for delete: pass `onDelete` from `App` → `ExpenseList` → `ExpenseItem`, and call `onDelete(id)` from the button
+- [ ] Never change the array directly: create a new one (`[...expenses, newItem]`, `.filter()`)
+
+**Teaches:** data goes down as props, events go up as callback functions. Spend extra time here.
+
+### Stage 5: Derived values and conditional rendering
+
+- [ ] `Summary` shows the total, calculated from `expenses` with `.reduce()`. Don't store it in separate state
+- [ ] Add a `filter` state in `App`. `FilterBar` changes it, and the list shows only matching expenses
+- [ ] Show "No expenses yet" when the list is empty
+- [ ] Highlight the active filter button
+
+**Teaches:** not everything needs to be state, `&&` and ternaries in JSX.
+
+### Stage 6: `useEffect` and saving data
+
+- [ ] Save `expenses` to `localStorage` whenever they change
+- [ ] Load saved expenses when the app starts (hint: you can pass a function to `useState`)
+- [ ] Refresh the page and check the data is still there
+
+**Teaches:** side effects, the dependency array, code that runs after render.
+
+### Stage 7: Prop drilling, then Context
+
+- [ ] Add a currency setting (₦ / $) in `Header` that `Summary` and every `ExpenseItem` need
+- [ ] First, pass it down with props. Notice it travels through components that don't use it. That problem is called **prop drilling**
+- [ ] Then fix it with `createContext` and `useContext`
+
+**Teaches:** the problem that Redux and other state tools solve. Once you've felt it, those tools will make sense.
+
+## Check your understanding
+
+Answer these out loud to your supervisor when you finish. If one is hard, go back to the stage it comes from.
+
+1. Why can't `ExpenseItem` delete itself directly? (Stage 4)
+2. Why isn't the total stored in state? (Stage 5)
+3. What happens, step by step, from clicking "Add" to the new expense appearing? (Stages 3–4)
+4. What would go wrong if you removed the `key` from the list? (Stage 2)
+5. Why must you create a new array instead of using `expenses.push()`? (Stage 4)
+6. When does your `useEffect` run, and what controls that? (Stage 6)
+7. What is prop drilling, and when is Context worth using instead of props? (Stage 7)
+
+## Stretch goals and what's next
+
+If you finish early, try these. Each one practises the same ideas in a new way:
+
+- [ ] Edit an existing expense (reuse the form for both adding and editing)
+- [ ] Sort the list by amount or date
+- [ ] Fetch live exchange rates from a free API in `useEffect`, showing loading and error states
+- [ ] Move the storage logic into a custom hook, `useLocalStorage`
+- [ ] Rewrite the project in TypeScript (`.tsx`), typing every component's props
+
+Once you can answer every question above comfortably, you're ready for a bigger project that adds React Router, then a state library like Redux Toolkit or Zustand.
